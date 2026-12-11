@@ -1710,8 +1710,9 @@ func (stmt *DmStatement) executeBatch(args []driver.Value) (err error) {
 			(stmt.dmConn.dmConnector.batchNotOnCall && retSqlType == Dm_build_783) {
 			return stmt.executeBatchByRow(args)
 		} else {
+			var newArg []driver.Value
 			for i, arg := range args {
-				var newArg []driver.Value
+				newArg = newArg[:0]
 				for _, a := range arg.([]interface{}) {
 					newArg = append(newArg, a)
 				}
